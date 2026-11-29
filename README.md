@@ -50,4 +50,14 @@ La app lee `.env` y `.env.local`. Variables requeridas:
 ./mvnw spring-boot:run
 ```
 
+### PostgreSQL local (opcional)
+
+`docker-compose.yml` levanta un PostgreSQL 17 en el puerto `5444` con las mismas credenciales de referencia que se usaron para configurar Neon. No lo usa Render ni es necesario para desplegar; sirve como entorno local equivalente cuando no se quiere depender de la nube.
+
+```bash
+docker compose up -d
+```
+
+Requiere `POSTGRES_DB`, `POSTGRES_USER` y `POSTGRES_PASSWORD` en el entorno.
+
 Swagger: `/swagger-ui/index.html`. Los roles `ADMIN`, `CLIENTE` y `VENDEDOR` se inicializan idempotentemente desde `src/main/resources/data.sql`.
