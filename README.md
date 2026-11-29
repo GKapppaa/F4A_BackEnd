@@ -23,7 +23,9 @@ Las carpetas agrupan por capa, con subpaquetes por dominio. No son microservicio
 - `/api/v2/countries`
 - `/api/v2/activation-regions`
 
-Los `GET` requieren JWT de `ADMIN`, `VENDEDOR` o `CLIENTE`. Las operaciones de escritura requieren `ADMIN`.
+Los `GET` del catálogo son públicos, para que un visitante pueda ver la tienda sin cuenta. Las operaciones de escritura (`POST`, `PUT`, `DELETE`) requieren JWT de `ADMIN`.
+
+Cada producto tiene `precio`, `stock` y `esOferta`. `data.sql` siembra de forma idempotente roles, categorías, plataformas, países, regiones y nueve productos de ejemplo.
 
 ## Imágenes de productos
 

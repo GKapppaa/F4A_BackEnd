@@ -15,6 +15,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -30,6 +31,15 @@ public class Product {
 
     @Column(length = 1000)
     private String descripcion;
+
+    @Column(nullable = false, precision = 12, scale = 2, columnDefinition = "numeric(12,2) default 0")
+    private BigDecimal precio = BigDecimal.ZERO;
+
+    @Column(nullable = false, columnDefinition = "integer default 0")
+    private Integer stock = 0;
+
+    @Column(name = "es_oferta", nullable = false, columnDefinition = "boolean default false")
+    private boolean esOferta = false;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "categoria_id", nullable = false)
@@ -70,6 +80,30 @@ public class Product {
 
     public void setDescripcion(String descripcion) {
         this.descripcion = descripcion;
+    }
+
+    public BigDecimal getPrecio() {
+        return precio;
+    }
+
+    public void setPrecio(BigDecimal precio) {
+        this.precio = precio;
+    }
+
+    public Integer getStock() {
+        return stock;
+    }
+
+    public void setStock(Integer stock) {
+        this.stock = stock;
+    }
+
+    public boolean isEsOferta() {
+        return esOferta;
+    }
+
+    public void setEsOferta(boolean esOferta) {
+        this.esOferta = esOferta;
     }
 
     public Category getCategoria() {

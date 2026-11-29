@@ -70,6 +70,9 @@ public class ProductService {
     private void applyRequest(Product product, ProductRequest request) {
         product.setNombre(request.nombre());
         product.setDescripcion(request.descripcion());
+        product.setPrecio(request.precio());
+        product.setStock(request.stock());
+        product.setEsOferta(Boolean.TRUE.equals(request.esOferta()));
         product.setCategoria(findCategory(request.categoriaId()));
         product.setPlataforma(findPlatform(request.plataformaId()));
         product.setRegionActivacion(findActivationRegion(request.regionActivacionId()));

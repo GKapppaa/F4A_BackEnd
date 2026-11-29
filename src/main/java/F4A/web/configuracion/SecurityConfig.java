@@ -57,7 +57,7 @@ public class SecurityConfig {
                         "/api/v2/countries", "/api/v2/countries/**",
                         "/api/v2/platforms", "/api/v2/platforms/**",
                         "/api/v2/activation-regions", "/api/v2/activation-regions/**")
-                        .hasAnyRole("ADMIN", "VENDEDOR", "CLIENTE")
+                        .permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/v2/orders", "/api/v2/orders/**")
                         .hasAnyRole("ADMIN", "VENDEDOR")
                 .anyRequest().hasRole("ADMIN")
