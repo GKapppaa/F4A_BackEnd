@@ -5,5 +5,7 @@ public record LoginResponse(
         String tipo,
         long expiraEnSegundos,
         String correo,
-        String rol
+        String rol,
+        String nombre,
+        String apellidos
 ) {}

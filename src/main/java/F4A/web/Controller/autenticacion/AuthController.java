@@ -3,6 +3,7 @@ package F4A.web.Controller.autenticacion;
 import F4A.web.Controller.dto.autenticacion.LoginRequest;
 import F4A.web.Controller.dto.autenticacion.LoginResponse;
 import F4A.web.Controller.dto.autenticacion.RegisterRequest;
+import F4A.web.Model.autenticacion.User;
 import F4A.web.Service.autenticacion.AuthService;
 import F4A.web.Service.seguridad.JwtService;
 import jakarta.validation.Valid;
@@ -45,13 +46,17 @@ public class AuthController {
                 .orElse("ROLE_CLIENTE")
                 .replaceFirst("^ROLE_", "");
 
+        User user = authService.findByCorreo(authentication.getName());
+
         return new LoginResponse(
                 jwtService.createToken((org.springframework.security.core.userdetails.UserDetails)
                         authentication.getPrincipal()),
                 "Bearer",
                 jwtService.getExpirationSeconds(),
                 authentication.getName(),
-                role
+                role,
+                user.getNombre(),
+                user.getApellidos()
         );
     }
 

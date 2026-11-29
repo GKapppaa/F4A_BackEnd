@@ -32,6 +32,12 @@ public class AuthService {
         this.passwordEncoder = passwordEncoder;
     }
 
+    @Transactional(readOnly = true)
+    public User findByCorreo(String correo) {
+        return userRepository.findByCorreoIgnoreCase(correo.trim().toLowerCase(Locale.ROOT))
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Usuario no encontrado"));
+    }
+
     @Transactional
     public User register(@Valid RegisterRequest request) {
         String correo = request.correo().trim().toLowerCase(Locale.ROOT);
