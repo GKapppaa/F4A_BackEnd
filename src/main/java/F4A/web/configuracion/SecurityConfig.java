@@ -70,9 +70,12 @@ public class SecurityConfig {
     @Bean 
     CorsConfigurationSource corsConfigurationSource(){
         CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOrigins(List.of(
+        // Patrones: cubre local, el dominio de producción de Vercel y sus previews.
+        // En producción real conviene reemplazar el comodín por el dominio exacto.
+        configuration.setAllowedOriginPatterns(List.of(
             "http://localhost:5173",
-            "http://127.0.0.1:5173"
+            "http://127.0.0.1:5173",
+            "https://*.vercel.app"
         ));
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH",
             "DELETE", "OPTIONS"));
